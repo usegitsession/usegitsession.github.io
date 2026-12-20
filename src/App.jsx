@@ -1,4 +1,5 @@
 import Mark from './Mark.jsx'
+import Install from './Install.jsx'
 
 function Wordmark() {
   return (
@@ -16,7 +17,7 @@ export default function App() {
           <Mark size={32} />
           <Wordmark />
         </a>
-        <a className="top-link" href="https://github.com/usegitsession">GitHub</a>
+        <a className="top-link" href="https://github.com/usegitsession/gitsession">GitHub</a>
       </header>
 
       <main className="hero">
@@ -26,6 +27,7 @@ export default function App() {
           <span className="cursor" aria-hidden="true" />
         </h1>
         <p className="lead">Manage your git sessions from the terminal.</p>
+        <Install />
         <p className="status">
           <span className="status-dot" aria-hidden="true" /> In development
         </p>
