@@ -1,10 +1,37 @@
+import Mark from './Mark.jsx'
+
+function Wordmark() {
+  return (
+    <span className="wordmark">
+      <span className="wordmark-git">git</span>session
+    </span>
+  )
+}
+
 export default function App() {
   return (
-    <main className="page">
-      <p className="eyebrow">OpoloMeji</p>
-      <h1>Git Session</h1>
-      <p className="lead">Coming soon.</p>
-      <a className="back" href="https://opolomeji.github.io/">Back to opolomeji.github.io</a>
-    </main>
+    <div className="shell">
+      <header className="top">
+        <a className="brand" href="/" aria-label="Git Session home">
+          <Mark size={32} />
+          <Wordmark />
+        </a>
+        <a className="top-link" href="https://github.com/usegitsession">GitHub</a>
+      </header>
+
+      <main className="hero">
+        <Mark size={120} title="Git Session" />
+        <h1>
+          <Wordmark />
+          <span className="cursor" aria-hidden="true" />
+        </h1>
+        <p className="lead">Manage your git sessions from the terminal.</p>
+        <p className="status">
+          <span className="status-dot" aria-hidden="true" /> In development
+        </p>
+      </main>
+
+      <footer className="foot">© {new Date().getFullYear()} Git Session</footer>
+    </div>
   )
 }

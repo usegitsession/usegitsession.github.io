@@ -1,6 +1,6 @@
-# gitsession
+# Git Session
 
-Project site for OpoloMeji, served at https://opolomeji.github.io/gitsession/.
+Website for Git Session, served at https://usegitsession.github.io/.
 
 ```sh
 npm install
@@ -9,5 +9,6 @@ npm run build    # production build into dist/
 ```
 
 Every push to `main` builds and deploys via `.github/workflows/deploy.yml`.
-The base path comes from the repo's Pages settings, so adding a custom domain
-later (Settings → Pages → Custom domain) needs no code change.
+
+Brand guidelines and logo files: see [BRAND.md](BRAND.md). If the site moves to a
+custom domain, update the absolute `og:url` and `og:image` URLs in `index.html`.

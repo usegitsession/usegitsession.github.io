@@ -1,24 +1,118 @@
+/* Git Session brand tokens. See BRAND.md. */
 :root {
-  --om-oru: #0e1220;
-  --om-efun: #fff6ec;
-  --om-omi: #22c3b0;
-  --om-osan: #ff7a3d;
+  --gs-ink: #0b1020;      /* background */
+  --gs-ink-2: #151b2e;    /* raised surfaces */
+  --gs-line: #1e2640;     /* hairlines, grid */
+  --gs-paper: #f2efe8;    /* primary text */
+  --gs-muted: #8a93a8;    /* secondary text, "git" in the wordmark */
+  --gs-signal: #3ddc97;   /* primary accent: branch line, cursor */
+  --gs-commit: #ffb547;   /* secondary accent: session-start ring */
+
+  --gs-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --gs-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
   color-scheme: dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  background: var(--om-oru);
-  color: var(--om-efun);
+  font-family: var(--gs-sans);
+  background: var(--gs-ink);
+  color: var(--gs-paper);
 }
+
 * { box-sizing: border-box; }
 body { margin: 0; }
-.page {
+a { color: inherit; }
+
+.shell {
   min-height: 100vh;
   display: grid;
-  place-content: center;
-  gap: 0.75rem;
-  padding: 2rem;
+  grid-template-rows: auto 1fr auto;
+  background-image: radial-gradient(var(--gs-line) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand .wordmark { font-size: 1.15rem; }
+.top-link {
+  font-family: var(--gs-mono);
+  font-size: 0.9rem;
+  color: var(--gs-muted);
+  text-decoration: none;
+}
+.top-link:hover, .top-link:focus-visible { color: var(--gs-signal); }
+
+.wordmark {
+  font-family: var(--gs-mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--gs-paper);
+}
+.wordmark-git { color: var(--gs-muted); }
+
+.hero {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem 4rem;
   text-align: center;
 }
-.eyebrow { margin: 0; color: var(--om-omi); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; }
-h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4.5rem); }
-.lead { margin: 0; opacity: 0.8; font-size: 1.15rem; }
-.back { margin-top: 1rem; color: var(--om-osan); }
+h1 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  font-size: clamp(2rem, 11vw, 5.5rem);
+  line-height: 1;
+}
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.95em;
+  border-radius: 0.06em;
+  background: var(--gs-signal);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.lead {
+  margin: 0;
+  max-width: 32ch;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  color: #c9ceda;
+}
+.status {
+  margin: 0.5rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--gs-line);
+  border-radius: 999px;
+  background: var(--gs-ink-2);
+  font-family: var(--gs-mono);
+  font-size: 0.85rem;
+  color: var(--gs-muted);
+}
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gs-commit);
+}
+
+.foot {
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--gs-mono);
+  font-size: 0.8rem;
+  color: var(--gs-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
