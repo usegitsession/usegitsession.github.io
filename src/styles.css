@@ -55,6 +55,8 @@ a { color: inherit; }
 
 .hero {
   display: grid;
+  /* The column never grows past the screen: a long install command scrolls in its box. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
   gap: 1.25rem;
@@ -104,6 +106,61 @@ h1 {
   border-radius: 50%;
   background: var(--gs-commit);
 }
+
+.install {
+  width: min(100%, 40rem);
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  text-align: left;
+}
+.install h2 {
+  margin: 0;
+  font-family: var(--gs-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gs-muted);
+}
+.command { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+.command-system { font-size: 0.85rem; color: var(--gs-muted); }
+.command-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.7rem 0.7rem 1rem;
+  border: 1px solid var(--gs-line);
+  border-radius: 0.6rem;
+  background: var(--gs-ink-2);
+}
+.command-line code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--gs-mono);
+  font-size: 0.88rem;
+  color: var(--gs-paper);
+}
+.command-prompt { color: var(--gs-signal); user-select: none; }
+.command-copy {
+  flex: none;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--gs-line);
+  border-radius: 0.4rem;
+  background: var(--gs-ink);
+  font-family: var(--gs-mono);
+  font-size: 0.8rem;
+  color: var(--gs-muted);
+  cursor: pointer;
+}
+.command-copy:hover, .command-copy:focus-visible { color: var(--gs-signal); border-color: var(--gs-signal); }
+.install-next { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--gs-muted); }
+.install-next code { font-family: var(--gs-mono); font-size: 0.85em; color: var(--gs-paper); }
+.install-next a { color: var(--gs-paper); }
+.install-next a:hover, .install-next a:focus-visible { color: var(--gs-signal); }
 
 .foot {
   padding: 1.5rem;
