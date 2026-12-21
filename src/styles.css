@@ -187,6 +187,7 @@ h1 {
 }
 .guide h3 { margin-top: 0.75rem; }
 .guide p { margin: 0; }
+.guide-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 .guide a { color: var(--gs-paper); }
 .guide a:hover, .guide a:focus-visible { color: var(--gs-signal); }
 .guide code { font-family: var(--gs-mono); font-size: 0.85em; color: var(--gs-paper); }
@@ -200,7 +201,6 @@ h1 {
 }
 .guide-code code { font-size: 0.85rem; line-height: 1.8; }
 .guide-note { color: var(--gs-muted); }
-.guide-row + .guide-row .guide-note { display: inline-block; margin-top: 0.6rem; }
 .guide-table {
   overflow-x: auto;
   border: 1px solid var(--gs-line);
