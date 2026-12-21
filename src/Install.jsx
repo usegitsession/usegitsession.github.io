@@ -42,7 +42,7 @@ export default function Install() {
       <p className="install-next">
         Then open a new terminal: <code>gitsession login</code>, <code>gitsession switch-account work</code>,{' '}
         <code>gitsession help</code>.{' '}
-        <a href="https://github.com/usegitsession/gitsession/blob/main/README.md">How to use Git Session</a>
+        <a href="#usage">How to use Git Session</a>
         {' · '}
         <a href="https://github.com/usegitsession/gitsession/releases/latest">Downloads and release notes</a>
       </p>

@@ -1,5 +1,6 @@
 import Mark from './Mark.jsx'
 import Install from './Install.jsx'
+import Guide from './Guide.jsx'
 
 function Wordmark() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
         <p className="status">
           <span className="status-dot" aria-hidden="true" /> Now available
         </p>
+        <Guide />
       </main>
 
       <footer className="foot">© {new Date().getFullYear()} Git Session</footer>
