@@ -29,7 +29,7 @@ export default function App() {
         <p className="lead">Manage your git sessions from the terminal.</p>
         <Install />
         <p className="status">
-          <span className="status-dot" aria-hidden="true" /> In development
+          <span className="status-dot" aria-hidden="true" /> Now available
         </p>
       </main>
 
