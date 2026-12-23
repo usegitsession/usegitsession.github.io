@@ -1,9 +1,36 @@
 import { useState } from 'react'
 
+const RELEASE = 'https://github.com/usegitsession/gitsession/releases/latest/download'
+
+// macOS installers from the latest release; each puts gitsession in /usr/local/bin.
+const PACKAGES = [
+  { chip: 'Apple silicon', file: 'gitsession-macos-arm64.pkg' },
+  { chip: 'Intel', file: 'gitsession-macos-x64.pkg' },
+]
+
 const COMMANDS = [
-  { system: 'macOS and Linux', command: 'curl -fsSL https://usegitsession.github.io/install.sh | sh' },
+  { system: 'Linux (or macOS from the terminal)', command: 'curl -fsSL https://usegitsession.github.io/install.sh | sh' },
   { system: 'Windows (PowerShell)', command: 'irm https://usegitsession.github.io/install.ps1 | iex' },
 ]
+
+function MacPackages() {
+  return (
+    <div className="command">
+      <span className="command-system">macOS</span>
+      <div className="downloads">
+        {PACKAGES.map(({ chip, file }) => (
+          <a key={file} className="download" href={`${RELEASE}/${file}`}>
+            Download for {chip} <span className="download-file">.pkg</span>
+          </a>
+        ))}
+      </div>
+      <span className="download-note">
+        Open the .pkg, then run <code>gitsession init --install</code> once. The first time, macOS may ask you
+        to allow it in System Settings &gt; Privacy &amp; Security. Not sure which chip? Apple menu &gt; About This Mac.
+      </span>
+    </div>
+  )
+}
 
 function Command({ system, command }) {
   const [copied, setCopied] = useState(false)
@@ -36,6 +63,7 @@ export default function Install() {
   return (
     <section className="install" aria-labelledby="install-title">
       <h2 id="install-title">Install</h2>
+      <MacPackages />
       {COMMANDS.map((c) => (
         <Command key={c.system} {...c} />
       ))}
