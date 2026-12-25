@@ -44,7 +44,16 @@ const marked = new Marked({
 
 export function renderReadme(markdown) {
   const tokens = marked.lexer(markdown)
+  // Sections for maintainers, left off the website: a heading with one of these names,
+  // and everything under it up to the next heading of the same or a higher level.
+  const HIDDEN = ['releasing']
+  let hiding = 0
   const kept = tokens.filter((t, i) => {
+    if (t.type === 'heading') {
+      if (hiding && t.depth <= hiding) hiding = 0
+      if (!hiding && HIDDEN.includes(t.text.trim().toLowerCase())) hiding = t.depth
+    }
+    if (hiding) return false
     // The README's own title, and its pointer back to this website.
     if (t.type === 'heading' && t.depth === 1 && i === tokens.findIndex((x) => x.type !== 'space')) return false
     if (t.type === 'paragraph' && t.raw.includes(SITE)) return false
