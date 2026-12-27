@@ -8,6 +8,10 @@ export default function Guide() {
       <h2 id="usage-title">How to use</h2>
       <div className="guide-body" dangerouslySetInnerHTML={{ __html: readme }} />
       <p>
+        <a href="https://github.com/usegitsession/usegitsession.github.io/blob/main/COMMANDS.md">
+          Every command, with examples
+        </a>
+        {' · '}
         <a href="https://github.com/usegitsession/gitsession#readme">README on GitHub</a>
       </p>
     </section>
