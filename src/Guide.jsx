@@ -12,6 +12,10 @@ export default function Guide() {
           Every command, with examples
         </a>
         {' · '}
+        <a href="https://github.com/usegitsession/usegitsession.github.io/raw/main/gitsession-commands.xlsx">
+          Excel sheet
+        </a>
+        {' · '}
         <a href="https://github.com/usegitsession/gitsession#readme">README on GitHub</a>
       </p>
     </section>
